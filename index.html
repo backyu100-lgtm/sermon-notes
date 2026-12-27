@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>성지교회 말씀노트</title>
-<meta name="claude:search" content="교회 주일설교 요약 페이지. 설교 영상과 성경 본문을 한쪽에 두고, 옆에서 핵심 요약·비유·나눔 질문을 읽고, 일부 설교는 깊이 보기로 자세한 해설을 펼쳐 본다. 시간 표시를 누르면 영상의 그 대목으로 간다. 예배별로 골라 보고 검색하는 지난 설교 목록, 글자 크기 조절, 요약 복사 기능이 있는 설교 노트, 말씀 아카이브.">
+<meta name="claude:search" content="교회 주일설교 요약 페이지. 설교 영상과 성경 본문을 한쪽에 두고, 옆에서 핵심 요약·비유·나눔 질문을 읽고, 일부 설교는 깊이 보기로 자세한 해설을 펼쳐 본다. 시간 표시를 누르면 영상의 그 대목으로 간다. 달력에서 날짜를 눌러 여는 지난 설교, 설교 검색, 글자 크기 조절, 요약 복사 기능이 있는 설교 노트, 말씀 아카이브.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -66,15 +66,22 @@ h1{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin:4px 0 8px}
 
 <style>
 .arch{background:var(--oak);color:var(--on);padding:clamp(32px,4vw,56px) clamp(16px,3vw,40px)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;font-size:16px}.tools button{border-color:#5d8573}.tools [aria-pressed=true]{background:var(--on);color:#1c4636}.tools input{font:inherit;min-height:44px;flex:1 1 200px;max-width:340px;border:1px solid #5d8573;border-radius:6px;background:#0f2c21;color:#fff;padding:0 12px}.tools input::placeholder{color:#b9d0c4}
+.arch>*{max-width:1100px}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;font-size:16px}.tools button{border-color:#5d8573;min-width:44px;font-size:22px;line-height:1}.tools button:disabled{opacity:.35;cursor:default}.tools h3{min-width:7.2em;text-align:center;font-size:20px}.tools input{font:inherit;min-height:44px;flex:1 1 200px;max-width:340px;margin-left:auto;border:1px solid #5d8573;border-radius:6px;background:#0f2c21;color:#fff;padding:0 12px}.tools input::placeholder{color:#b9d0c4}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:15px}.cal .w{text-align:center;color:var(--onsub);padding:4px 0}
+.cal .d{position:relative;min-height:104px;padding:8px;border-radius:6px;color:#9dbbac}.cal .has{background:#f3f8f5;color:#17211c}
+.cal .d button{border:0;padding:0;min-height:0;font-weight:700;font-size:17px;position:static}.cal .d button::after{content:"";position:absolute;inset:0;border-radius:6px}
+.cal .has:hover{background:#fff}.cal .sel{box-shadow:0 0 0 3px #ffb08f}.cal .d a{border:0;padding:0;position:relative;z-index:1;display:block;color:#17211c;font-size:14px;line-height:1.35;margin-top:6px;text-decoration:none}.cal .d a:hover{text-decoration:underline}.cal .d a[aria-current]{font-weight:700;color:#b83a14}
+.dots{display:none}#pick{margin-top:26px}#pick h3{font-size:1.14em;margin-bottom:.5em}#pick:not(.on){display:none}
+@media(max-width:760px){.cal .d{min-height:0;aspect-ratio:1;padding:0;display:grid;place-content:center;text-align:center}.cal .d a{display:none}.dots{display:flex;gap:4px;justify-content:center;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:#b83a14}.tools input{max-width:none;flex-basis:100%}.tools h3{flex:1}}
 .arch ul{list-style:none;max-width:1240px}.arch a{display:grid;grid-template-columns:12em minmax(0,1fr) 13em;gap:4px 16px;align-items:baseline;padding:14px 0;border-top:1px solid #47705d;color:inherit;text-decoration:none}
 .arch a:hover strong,.arch a[aria-current] strong{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .arch span{color:var(--onsub);font-size:.94em}.arch strong{font-size:1.14em}
 @media(max-width:600px){.arch a{grid-template-columns:1fr}}
 </style>
-<section class="arch" id="archive"><h2>지난 설교 <span id="count"></span></h2>
-<div class="tools"><button data-k="" aria-pressed="true">전체</button><button data-k="주일오전예배" aria-pressed="false">주일 오전</button><button data-k="주일오후예배" aria-pressed="false">주일 오후</button><button data-k="수요예배" aria-pressed="false">수요예배</button><input id="find" type="search" placeholder="제목, 본문, 내용 찾기" aria-label="설교 찾기"></div>
-<ul id="list"></ul></section>
+<section class="arch" id="archive"><h2>지난 설교</h2>
+<div class="tools"><button id="prev" aria-label="이전 달">‹</button><h3 id="month" aria-live="polite"></h3><button id="next" aria-label="다음 달">›</button><input id="find" type="search" placeholder="제목, 본문, 내용 찾기" aria-label="설교 찾기"></div>
+<div id="cal" class="cal"></div>
+<div id="pick" aria-live="polite"><h3 id="pickTitle"></h3><ul id="list"></ul></div></section>
 
 <script>
 {
@@ -484,12 +491,23 @@ const item=([h,b,t])=>`<li><h3>${esc(h)}</h3><p>${esc(b)}${t?` <a class="t" data
 const linked=b=>esc(b).replace(/ ?\[(\d+:\d\d)\]/g,(_,t)=>`<a class="t" data-t="${t}" href="${url(cur.v,t)}" target="_blank" rel="noopener" aria-label="영상 ${t}부터 보기">${t}</a>`);
 const deepItem=([a,b])=>`<li><h3>${esc(a)}</h3><p>${linked(b)}</p></li>`;
 const play=(t,auto=1)=>{$("player").innerHTML=`<div class="player"><iframe title="설교 영상" src="https://www.youtube-nocookie.com/embed/${cur.v}?autoplay=${auto}&rel=0&playsinline=1&start=${t?sec(t):0}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`};
-let kind="";
+let month=S[0].d.slice(0,7),picked="";
+const MIN=S.at(-1).d.slice(0,7),MAX=S[0].d.slice(0,7),ord=x=>/오후/.test(x.wor)?1:0;
+const row=x=>`<li><a href="#${id(x)}"${x===cur?' aria-current="page"':""}><span>${x.d.replaceAll("-",".")} ${x.wor.replace("예배","")}</span><strong>${esc(x.title)}${DEEP[x.v]?`<span class="badge">깊이 보기</span>`:""}</strong><span>${esc(x.pass)}</span></a></li>`;
+const on1=d=>S.filter(x=>x.d===d).sort((a,b)=>ord(a)-ord(b));
 function list(){
-  const q=$("find").value.trim(),R=S.filter(x=>(!kind||x.wor===kind||kind==="주일오전예배"&&x.wor==="추수감사예배")&&(!q||[x.title,x.pass,x.lead,x.refs,...x.points.flat(),...x.stories.flat(),...(DEEP[x.v]?[...DEEP[x.v].ins,...DEEP[x.v].com].flat():[])].join(" ").includes(q)));
-  $("list").innerHTML=R.map(x=>`<li><a href="#${id(x)}"${x===cur?' aria-current="page"':""}><span>${x.d.replaceAll("-",".")} ${x.wor.replace("예배","")}</span><strong>${esc(x.title)}${DEEP[x.v]?`<span class="badge">깊이 보기</span>`:""}</strong><span>${esc(x.pass)}</span></a></li>`).join("")||"<li>찾는 설교가 없습니다.</li>";
-  $("count").textContent=`${R.length}편`;
+  const q=$("find").value.trim(),[y,m]=month.split("-").map(Number),first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate();
+  $("month").textContent=`${y}년 ${m}월`;$("prev").disabled=month<=MIN;$("next").disabled=month>=MAX;
+  let c=[..."일월화수목금토"].map(w=>`<div class="w">${w}</div>`).join("")+"<div></div>".repeat(first);
+  for(let i=1;i<=n;i++){const d=`${month}-${String(i).padStart(2,"0")}`,R=on1(d);
+    c+=R.length?`<div class="d has${d===(picked||cur.d)?" sel":""}"><button data-d="${d}" aria-label="${m}월 ${i}일 설교 ${R.length}편">${i}</button>${R.map(x=>`<a href="#${id(x)}"${x===cur?' aria-current="page"':""}>${esc(x.title)}</a>`).join("")}<span class="dots">${"<i></i>".repeat(R.length)}</span></div>`:`<div class="d">${i}</div>`}
+  $("cal").innerHTML=c;
+  const R=q?S.filter(x=>[x.title,x.pass,x.lead,x.refs,...x.points.flat(),...x.stories.flat(),...(DEEP[x.v]?[...DEEP[x.v].ins,...DEEP[x.v].com].flat():[])].join(" ").includes(q)):picked?on1(picked):[];
+  $("pick").classList.toggle("on",!!(q||picked));
+  $("pickTitle").textContent=q?`‘${q}’ 찾은 설교 ${R.length}편`:picked?`${day(picked)} 설교를 골라 주세요`:"";
+  $("list").innerHTML=R.map(row).join("");
 }
+function move(k){const[y,m]=month.split("-").map(Number),t=new Date(y,m-1+k,1);month=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}`;picked="";list()}
 function show(){
   cur=S.find(s=>"#"+id(s)===location.hash)||cur;const s=cur;
   $("meta").textContent=`${day(s.d)} ${s.wor}`;$("title").textContent=s.title;$("passage").textContent=`${s.pass} · 정현진 목사`;
@@ -500,11 +518,14 @@ function show(){
   $("lead").textContent=s.lead;$("points").innerHTML=s.points.map(item).join("");$("stories").innerHTML=s.stories.map(item).join("");
   const D=DEEP[s.v];$("deep").hidden=!D;$("deep").open=false;if(D){$("ins").innerHTML=D.ins.map(deepItem).join("");$("com").innerHTML=D.com.map(deepItem).join("");$("med").innerHTML=linked(D.med)}
   $("asks").innerHTML=s.asks.map(q=>`<li>${esc(q)}</li>`).join("");$("refsBox").hidden=!s.refs;$("refs").textContent=s.refs;$("storyBox").hidden=!s.stories.length;
-  list();
+  month=s.d.slice(0,7);picked="";$("find").value="";list();
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-t]");if(a&&HOSTED){e.preventDefault();play(a.dataset.t)}});
 addEventListener("hashchange",()=>{if(location.hash.startsWith("#sermon-")){show();scrollTo(0,0);document.querySelector(".left").scrollTop=0}});
-$("find").oninput=list;for(const b of document.querySelectorAll(".tools button"))b.onclick=()=>{kind=b.dataset.k;for(const c of document.querySelectorAll(".tools button"))c.setAttribute("aria-pressed",c===b);list()};
+$("find").oninput=()=>{picked="";list()};$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("cal").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;const R=on1(b.dataset.d);$("find").value="";
+  if(R.length===1){if(R[0]===cur)scrollTo(0,0);else location.hash=id(R[0]);return}
+  picked=b.dataset.d;list();$("cal").querySelector(`[data-d="${picked}"]`).focus({preventScroll:true});$("pick").scrollIntoView({block:"nearest"})};
 const big=on=>{document.documentElement.style.setProperty("--k",on?1.2:1);$("size").textContent=on?"글자 보통":"글자 크게"};
 let on=false;try{on=localStorage.getItem("big")==="1"}catch{}big(on);
 $("size").onclick=()=>{on=!on;big(on);try{localStorage.setItem("big",on?"1":"0")}catch{}};
